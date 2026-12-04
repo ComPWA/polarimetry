@@ -302,4 +302,4 @@ def load_parameters(
         filename=REPO_DIR / "data/model-definitions.yaml",
         model_id=model_id,
         particle_definitions=particles,
-    )  # ty:ignore[invalid-return-type]
+    )  # ty:ignore[invalid-explicit-return]

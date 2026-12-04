@@ -410,7 +410,7 @@ rules.unresolved-reference = "ignore"
 
 [[tool.ty.overrides]]
 include = ["docs/cross-check.ipynb"]
-rules.call-non-callable = "ignore"
+rules.not-callable = "ignore"
 rules.invalid-argument-type = "ignore"
 rules.missing-attribute = "ignore"
 rules.possibly-missing-attribute = "ignore"
@@ -455,20 +455,20 @@ rules.missing-attribute = "ignore"
 [[tool.ty.overrides]]
 include = ["docs/uncertainties.ipynb"]
 rules.invalid-argument-type = "ignore"
-rules.invalid-return-type = "ignore"
+rules.invalid-explicit-return = "ignore"
 rules.missing-attribute = "ignore"
 rules.possibly-unresolved-reference = "ignore"
 rules.unsupported-operator = "ignore"
 
 [[tool.ty.overrides]]
 include = ["docs/resonance-polarimetry.ipynb"]
-rules.invalid-return-type = "ignore"
+rules.invalid-explicit-return = "ignore"
 
 [[tool.ty.overrides]]
 include = ["docs/zz.polarization-fit.ipynb"]
 rules.invalid-argument-type = "ignore"
 rules.invalid-assignment = "ignore"
-rules.invalid-return-type = "ignore"
+rules.invalid-explicit-return = "ignore"
 
 [tool.ty.rules]
 division-by-zero = "warn"

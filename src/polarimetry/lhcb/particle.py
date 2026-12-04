@@ -53,7 +53,7 @@ def _to_jp_pair(input_str: str) -> tuple[sp.Rational, Literal[-1, 1]]:
     (0, 1)
     """
     spin, parity_sign = input_str.split("^")
-    return sp.Rational(spin), int(f"{parity_sign}1")  # ty:ignore[invalid-return-type]
+    return sp.Rational(spin), int(f"{parity_sign}1")  # ty:ignore[invalid-explicit-return]
 
 
 def _average_float(input_str: float | str) -> float:

@@ -331,7 +331,7 @@ def load_model_parameters_with_uncertainties(
     )
     decay_couplings = compute_decay_couplings(decay)
     parameters.update(decay_couplings)  # ty:ignore[no-matching-overload]
-    return parameters  # ty:ignore[invalid-return-type]
+    return parameters  # ty:ignore[invalid-explicit-return]
 
 
 def _smear_gaussian(
@@ -383,7 +383,7 @@ def flip_production_coupling_signs(
         bootstrap._parameters = _flip_signs(bootstrap._parameters, subsystem_names)  # ruff: ignore[private-member-access]
         return bootstrap
     if isinstance(obj, dict):
-        return _flip_signs(obj, subsystem_names)  # ty:ignore[invalid-return-type]
+        return _flip_signs(obj, subsystem_names)  # ty:ignore[invalid-explicit-return]
     raise NotImplementedError
 
 
@@ -564,13 +564,13 @@ class MeasuredParameter(Generic[ParameterType]):
         if self.systematic is None:
             return self.hesse
         if isinstance(self.value, (float, int)):
-            return sqrt(self.hesse**2 + self.systematic**2)  # ty:ignore[invalid-return-type, invalid-argument-type]
+            return sqrt(self.hesse**2 + self.systematic**2)  # ty:ignore[invalid-explicit-return, invalid-argument-type]
         hesse = complex(self.hesse)
         systematic = complex(self.systematic)
         return complex(
             sqrt(hesse.real**2 + systematic.real**2),
             sqrt(hesse.imag**2 + systematic.imag**2),
-        )  # ty:ignore[invalid-return-type]
+        )  # ty:ignore[invalid-explicit-return]
 
 
 def get_conversion_factor(resonance: Particle) -> Literal[-1, 1]:
@@ -578,11 +578,11 @@ def get_conversion_factor(resonance: Particle) -> Literal[-1, 1]:
     half = sp.Rational(1, 2)
     assert resonance.parity is not None, "Parity is not defined"  # ruff: ignore[assert]
     if resonance.name.startswith("D"):
-        return int(-resonance.parity * (-1) ** (resonance.spin - half))  # ty:ignore[invalid-return-type]
+        return int(-resonance.parity * (-1) ** (resonance.spin - half))  # ty:ignore[invalid-explicit-return]
     if resonance.name.startswith("K"):
         return 1
     if resonance.name.startswith("L"):
-        return int(-resonance.parity)  # ty:ignore[invalid-return-type]
+        return int(-resonance.parity)  # ty:ignore[invalid-explicit-return]
     msg = f"No conversion factor implemented for {resonance.name}"
     raise NotImplementedError(msg)
 
@@ -595,7 +595,7 @@ def get_conversion_factor_ls(
         return 1
     half = sp.Rational(1, 2)
     cg_flip_factor = int((-1) ** (L + S - half))
-    return get_conversion_factor(resonance) * cg_flip_factor  # ty:ignore[invalid-return-type]
+    return get_conversion_factor(resonance) * cg_flip_factor  # ty:ignore[invalid-explicit-return]
 
 
 def parameter_key_to_symbol(  # ruff: ignore[complex-structure, too-many-return-statements, too-many-branches]
