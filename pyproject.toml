@@ -154,6 +154,7 @@ exclude = [
     '^https[:]//doi\.org/10\.1007/JHEP07\(2023\)228$',  # Publisher redirects automated requests through a cookie challenge
     '^https[:]//indico\.cern\.ch/event/1213570$',  # Requires authentication
     '^https[:]//stackoverflow\.com/a/44727682$',  # Rejects automated requests with 403
+    '^https[:]//mybinder\.org/',  # Rejects automated requests from GitHub Actions with 403
     '^https[:]//gist\.github\.com/taxus-d/aa69e43c3d8b804864ede4a8c056e9cd$',  # The historical covariance notebook gist is no longer available
 ]
 exclude_path = ["tests"]  # Test fixtures contain dummy URLs
