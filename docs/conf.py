@@ -2,6 +2,7 @@ import os
 import shutil
 import subprocess
 import sys
+import warnings
 from datetime import datetime
 from pathlib import Path
 from textwrap import dedent, indent
@@ -13,6 +14,13 @@ from sphinx_api_relink.helpers import (
     pin,
     pin_minor,
     set_intersphinx_version_remapping,
+)
+
+# https://github.com/sphinx-doc/sphinx/blob/v9.2.0/sphinx/ext/napoleon/docstring.py#L362
+warnings.filterwarnings(
+    "ignore",
+    message="The mapping interface for autodoc options objects is deprecated",
+    module="sphinx.ext.napoleon",
 )
 
 
