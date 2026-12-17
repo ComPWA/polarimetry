@@ -2,7 +2,8 @@ version: 2
 
 multi-ecosystem-groups:
   lock:
-    assignees: [redeboer]
+    assignees:
+      - redeboer
     commit-message: { prefix: MAINT }
     schedule: { interval: quarterly }
 
@@ -13,7 +14,7 @@ updates:
     multi-ecosystem-group: lock
     patterns: ["*"]
   - package-ecosystem: julia
-    directory: "/"
+    directory: "/julia"
     labels: [⬆️ Lock]
     multi-ecosystem-group: lock
     patterns: ["*"]
