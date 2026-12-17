@@ -294,7 +294,7 @@ api_target_types = {
 }
 author = "Mikhail Mikhasenko, Remco de Boer, Miriam Fritsch"
 autodoc_default_options = {
-    "exclude-members": ", ".join([  # ruff: ignore[static-join-to-f-string]
+    "exclude-members": ", ".join([  # ruff: ignore[unnecessary-str-join]
         "default_assumptions",
         "doit",
         "evaluate",

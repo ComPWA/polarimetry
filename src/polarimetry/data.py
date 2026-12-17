@@ -65,7 +65,7 @@ def generate_meshgrid_sample(
     )
 
 
-def generate_sub_meshgrid_sample(  # ruff: ignore[too-many-positional-arguments]
+def generate_sub_meshgrid_sample(  # ruff: ignore[too-many-positional-parameters]
     decay: ThreeBodyDecay,
     resolution: int,
     x_range: tuple[float, float],
