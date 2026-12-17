@@ -21,26 +21,28 @@ def compute_sub_function(
     input_data: DataSample,
     non_zero_couplings: list[str],
 ):
-    old_parameters = dict(func.parameters)
     pattern = _get_coupling_regex(non_zero_couplings)
-    set_parameter_to_zero(func, pattern)
-    array = func(input_data)
-    func.update_parameters(old_parameters)
-    return array
+    return func(input_data, _get_zeroed_parameters(func, pattern))
 
 
 def set_parameter_to_zero(
     func: ParametrizedFunction, search_term: str | Pattern[str]
-) -> None:
-    new_parameters = dict(func.parameters)
-    no_parameters_selected = True
-    for par_name in func.parameters:
-        if re.match(search_term, par_name) is not None:
-            new_parameters[par_name] = 0
-            no_parameters_selected = False
-    if no_parameters_selected:
+) -> ParametrizedFunction:
+    """Create a copy of a function with the matching parameters set to zero."""
+    return func.with_parameters(_get_zeroed_parameters(func, search_term))
+
+
+def _get_zeroed_parameters(
+    func: ParametrizedFunction, search_term: str | Pattern[str]
+) -> dict[str, int]:
+    zeroed_parameters = {
+        par_name: 0
+        for par_name in func.parameters
+        if re.match(search_term, par_name) is not None
+    }
+    if not zeroed_parameters:
         _LOGGER.warning(f"All couplings were set to zero for search term {search_term}")
-    func.update_parameters(new_parameters)
+    return zeroed_parameters
 
 
 def interference_intensity(
