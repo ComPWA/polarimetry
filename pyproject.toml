@@ -47,7 +47,7 @@ content-type = "text/markdown"
 [dependency-groups]
 dev = [
     "nbmake",
-    "ruff",
+    "ruff>=0.17.7",
     "sphinx-autobuild",
     "ty",
     { include-group = "doc" },
@@ -219,34 +219,34 @@ ignore = [
     "PTH",
     "ambiguous-unicode-character-string",
     "any-type",
+    "docstring-section-name-without-colon",
     "explicit-string-concatenation",
-    "if-else-block-instead-of-if-exp",
-    "incorrect-blank-line-before-class",
+    "if-else-assignment-to-same-variable",
+    "incorrect-blank-line-before-class-docstring",
     "line-too-long",
     "logging-f-string",
     "magic-value-comparison",
+    "manual-path-read",
+    "manual-path-write",
     "missing-copyright-notice",
-    "missing-dashed-underline-after-section",
-    "missing-section-name-colon",
+    "missing-docstring-section-underline",
     "missing-trailing-comma",
-    "multi-line-summary-second-line",
+    "multiline-docstring-summary-on-first-line",
     "non-ascii-import-name",
     "non-ascii-name",
     "non-empty-init-module",
     "pytest-fixture-incorrect-parentheses-style",
-    "read-whole-file",
-    "redefined-loop-name",
+    "redefined-for-or-with-target",
     "reimplemented-starmap",
     "single-line-implicit-string-concatenation",
     "suspicious-pickle-import",
-    "too-many-arguments",
+    "too-many-parameters",
     "undocumented-magic-method",
     "undocumented-public-class",
     "undocumented-public-function",
     "undocumented-public-init",
     "undocumented-public-method",
     "unspecified-encoding",
-    "write-whole-file",
 ]
 select = ["ALL"]
 task-tags = ["cspell"]
@@ -301,7 +301,8 @@ ignore-names = [
     "TC00",
     "ambiguous-variable-name",
     "assert",
-    "exec-builtin",
+    "eval",
+    "exec",
     "float-equality-comparison",
     "global-statement",
     "global-variable-not-assigned",
@@ -309,7 +310,6 @@ ignore-names = [
     "mixed-case-variable-in-global-scope",
     "module-import-not-at-top-of-file",
     "non-lowercase-variable-in-function",
-    "suspicious-eval-usage",
     "suspicious-pickle-usage",
     "suspicious-url-open-usage",
     "too-many-blank-lines",
@@ -319,8 +319,8 @@ ignore-names = [
 ]
 "**/benchmark.ipynb" = ["undefined-name"]
 "**/polarimetry.ipynb" = ["private-member-access"]
-"**/uncertainties.ipynb" = ["unused-function-argument"]
-"**/widget.ipynb" = ["unused-function-argument"]
+"**/uncertainties.ipynb" = ["unused-function-parameter"]
+"**/widget.ipynb" = ["unused-function-parameter"]
 "docs/*" = [
     "assert",
     "implicit-namespace-package",
@@ -345,14 +345,14 @@ ignore-names = [
     "D",
     "T20",
     "assert",
-    "boolean-type-hint-positional-argument",
+    "boolean-annotated-positional-parameter",
     "float-equality-comparison",
     "implicit-namespace-package",
     "import-private-name",
-    "no-self-use",
     "non-lowercase-variable-in-function",
     "private-member-access",
     "unnecessary-collection-call",
+    "unused-self",
 ]
 
 [tool.ruff.lint.pydocstyle]
@@ -391,7 +391,7 @@ key-empty = "off"
 
 [[tool.tombi.schemas]]
 root = "tool.compwa.policy"
-path = "https://raw.githubusercontent.com/ComPWA/policy/0.10.9/compwa-policy.schema.json"
+path = "https://raw.githubusercontent.com/ComPWA/policy/0.10.11/compwa-policy.schema.json"
 include = ["pyproject.toml"]
 
 [[tool.ty.overrides]]

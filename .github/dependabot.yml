@@ -13,7 +13,7 @@ updates:
     multi-ecosystem-group: lock
     patterns: ["*"]
   - package-ecosystem: julia
-    directory: "/"
+    directory: "/julia"
     labels: [⬆️ Lock]
     multi-ecosystem-group: lock
     patterns: ["*"]
