@@ -302,7 +302,7 @@ ignore-names = [
     "ambiguous-variable-name",
     "assert",
     "eval",
-    "exec-builtin",
+    "exec",
     "float-equality-comparison",
     "global-statement",
     "global-variable-not-assigned",
@@ -319,8 +319,8 @@ ignore-names = [
 ]
 "**/benchmark.ipynb" = ["undefined-name"]
 "**/polarimetry.ipynb" = ["private-member-access"]
-"**/uncertainties.ipynb" = ["unused-function-argument"]
-"**/widget.ipynb" = ["unused-function-argument"]
+"**/uncertainties.ipynb" = ["unused-function-parameter"]
+"**/widget.ipynb" = ["unused-function-parameter"]
 "docs/*" = [
     "assert",
     "implicit-namespace-package",
