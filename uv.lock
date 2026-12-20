@@ -3626,7 +3626,7 @@ requires-dist = [
     { name = "pyyaml" },
     { name = "scour" },
     { name = "sympy", specifier = ">=1.10" },
-    { name = "tensorwaves", extras = ["jax"], git = "https://github.com/ComPWA/tensorwaves?branch=BREAK%2Fpure-parametrized-function" },
+    { name = "tensorwaves", extras = ["jax"], git = "https://github.com/ComPWA/tensorwaves?branch=main" },
 ]
 
 [package.metadata.requires-dev]
@@ -5250,8 +5250,8 @@ wheels = [
 
 [[package]]
 name = "tensorwaves"
-version = "0.5.1.dev13+gdf5d2f8f5"
-source = { git = "https://github.com/ComPWA/tensorwaves?branch=BREAK%2Fpure-parametrized-function#df5d2f8f5bfa72a19d85d0ab9e7fba23a6eeefbe" }
+version = "0.5.1.dev6+g9b4608a83"
+source = { git = "https://github.com/ComPWA/tensorwaves?branch=main#9b4608a83aeb79b55e858868ea1bef7e26511803" }
 dependencies = [
     { name = "attrs" },
     { name = "iminuit" },
