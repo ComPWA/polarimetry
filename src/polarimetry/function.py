@@ -11,7 +11,7 @@ import jax.numpy as jnp
 
 if TYPE_CHECKING:
     from jax._src.numpy.reductions import Axis
-    from tensorwaves.interface import DataSample, ParametrizedFunction
+    from tensorwaves.interface import DataSample, ParameterValue, ParametrizedFunction
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -34,10 +34,16 @@ def set_parameter_to_zero(
 
 def _get_zeroed_parameters(
     func: ParametrizedFunction, search_term: str | Pattern[str]
-) -> dict[str, int]:
+) -> dict[str, ParameterValue]:
+    """Set matching parameters to zero while preserving their type.
+
+    JAX compiles a function again for each new combination of argument types, so
+    replacing complex values with the integer ``0`` would trigger a compilation for each
+    selection of couplings.
+    """
     zeroed_parameters = {
-        par_name: 0
-        for par_name in func.parameters
+        par_name: 0 * value
+        for par_name, value in func.parameters.items()
         if re.match(search_term, par_name) is not None
     }
     if not zeroed_parameters:

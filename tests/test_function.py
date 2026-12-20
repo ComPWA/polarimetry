@@ -7,12 +7,14 @@ import numpy as np
 import pytest
 import sympy as sp
 from ampform_dpd.io import cached
+from tensorwaves.function import ParametrizedBackendFunction
 
 from polarimetry import lhcb
 from polarimetry.data import create_data_transformer, generate_phasespace_sample
 from polarimetry.function import (
     integrate_intensity,
     interference_intensity,
+    set_parameter_to_zero,
     sub_intensity,
 )
 from polarimetry.lhcb import load_model
@@ -89,6 +91,23 @@ def test_interference_intensity(intensity_func: ParametrizedFunction, phsp: Data
         err_msg=str(decay_rates),
         rtol=1e-15,
     )
+
+
+@pytest.mark.parametrize("value", [2, 2.5, 1 + 2j, np.array([[1 + 2j], [3 - 1j]])])
+def test_set_parameter_to_zero_preserves_type(value):
+    func = ParametrizedBackendFunction(
+        lambda x, a, b: a * x + b,
+        argument_order=("x", "a", "b"),
+        parameters={"a": value, "b": 1.0},
+    )
+    zeroed_func = set_parameter_to_zero(func, "a")
+    zero = zeroed_func.parameters["a"]
+    assert type(zero) is type(value)
+    assert np.result_type(zero) == np.result_type(value)
+    assert np.shape(zero) == np.shape(value)
+    assert np.all(zero == 0)
+    assert zeroed_func.parameters["b"] == 1.0
+    assert func.parameters["a"] is value
 
 
 @pytest.mark.slow
