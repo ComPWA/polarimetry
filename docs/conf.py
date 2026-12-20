@@ -229,7 +229,7 @@ set_intersphinx_version_remapping({
     "matplotlib": {
         "3.9.1.post1": "3.9.1",
     },
-    "tensorwaves": {r"0.4.15\.dev.*": "0.4.14"},
+    "tensorwaves": {r"^0\.\d+\.\d+\.dev\d+\+g[0-9a-f]+": "latest"},
 })
 
 MISSING_FILES = MissingFileCollector()
