@@ -98,11 +98,15 @@ def test_compute_sub_function_preserves_type(value):
     K = R"\mathcal{H}^\mathrm{decay}[K(700), 0, 0]"
     L = R"\mathcal{H}^\mathrm{LS,production}[\Lambda(1405), 0, 1/2]"
     func = ParametrizedBackendFunction(
-        lambda *args: args,  # ty:ignore[invalid-argument-type]
+        function=lambda *args: args,  # ty:ignore[invalid-argument-type]
         argument_order=("x", K, L),
         parameters={K: 1.0, L: value},
     )
-    _, non_zero, zero = compute_sub_function(func, {"x": np.ones(1)}, ["K"])
+    _, non_zero, zero = compute_sub_function(
+        func,
+        input_data={"x": np.ones(1)},
+        non_zero_couplings=["K"],
+    )
     assert type(zero) is type(value)
     assert np.result_type(zero) == np.result_type(value)
     assert np.shape(zero) == np.shape(value)

@@ -34,7 +34,7 @@ def compute_sub_function(
     }
     if not zeroed_couplings:
         _LOGGER.warning(f"No couplings were set to zero for {non_zero_couplings}")
-    return func(input_data, zeroed_couplings)
+    return func(input_data, parameters=zeroed_couplings)
 
 
 def interference_intensity(
