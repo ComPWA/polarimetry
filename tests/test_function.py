@@ -12,9 +12,9 @@ from tensorwaves.function import ParametrizedBackendFunction
 from polarimetry import lhcb
 from polarimetry.data import create_data_transformer, generate_phasespace_sample
 from polarimetry.function import (
+    compute_sub_function,
     integrate_intensity,
     interference_intensity,
-    set_parameter_to_zero,
     sub_intensity,
 )
 from polarimetry.lhcb import load_model
@@ -94,20 +94,21 @@ def test_interference_intensity(intensity_func: ParametrizedFunction, phsp: Data
 
 
 @pytest.mark.parametrize("value", [2, 2.5, 1 + 2j, np.array([[1 + 2j], [3 - 1j]])])
-def test_set_parameter_to_zero_preserves_type(value):
+def test_compute_sub_function_preserves_type(value):
+    K = R"\mathcal{H}^\mathrm{decay}[K(700), 0, 0]"
+    L = R"\mathcal{H}^\mathrm{LS,production}[\Lambda(1405), 0, 1/2]"
     func = ParametrizedBackendFunction(
-        lambda x, a, b: a * x + b,
-        argument_order=("x", "a", "b"),
-        parameters={"a": value, "b": 1.0},
+        lambda *args: args,  # ty:ignore[invalid-argument-type]
+        argument_order=("x", K, L),
+        parameters={K: 1.0, L: value},
     )
-    zeroed_func = set_parameter_to_zero(func, "a")
-    zero = zeroed_func.parameters["a"]
+    _, non_zero, zero = compute_sub_function(func, {"x": np.ones(1)}, ["K"])
     assert type(zero) is type(value)
     assert np.result_type(zero) == np.result_type(value)
     assert np.shape(zero) == np.shape(value)
     assert np.all(zero == 0)
-    assert zeroed_func.parameters["b"] == 1.0
-    assert func.parameters["a"] is value
+    assert non_zero == 1.0
+    assert func.parameters[L] is value
 
 
 @pytest.mark.slow

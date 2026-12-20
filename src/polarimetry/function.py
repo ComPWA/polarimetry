@@ -4,14 +4,13 @@ from __future__ import annotations
 
 import logging
 import re
-from re import Pattern
 from typing import TYPE_CHECKING
 
 import jax.numpy as jnp
 
 if TYPE_CHECKING:
     from jax._src.numpy.reductions import Axis
-    from tensorwaves.interface import DataSample, ParameterValue, ParametrizedFunction
+    from tensorwaves.interface import DataSample, ParametrizedFunction
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -20,35 +19,22 @@ def compute_sub_function(
     func: ParametrizedFunction,
     input_data: DataSample,
     non_zero_couplings: list[str],
-):
-    pattern = _get_coupling_regex(non_zero_couplings)
-    return func(input_data, _get_zeroed_parameters(func, pattern))
+) -> jnp.ndarray:
+    """Evaluate a function with all couplings set to zero except the selected ones.
 
-
-def set_parameter_to_zero(
-    func: ParametrizedFunction, search_term: str | Pattern[str]
-) -> ParametrizedFunction:
-    """Create a copy of a function with the matching parameters set to zero."""
-    return func.with_parameters(_get_zeroed_parameters(func, search_term))
-
-
-def _get_zeroed_parameters(
-    func: ParametrizedFunction, search_term: str | Pattern[str]
-) -> dict[str, ParameterValue]:
-    """Set matching parameters to zero while preserving their type.
-
-    JAX compiles a function again for each new combination of argument types, so
-    replacing complex values with the integer ``0`` would trigger a compilation for each
-    selection of couplings.
+    The selection is matched against the start of the LaTeX name of each resonance, so
+    that ``"K"`` selects all kaon resonances and ``"K(892)"`` only one.
     """
-    zeroed_parameters = {
-        par_name: 0 * value
-        for par_name, value in func.parameters.items()
-        if re.match(search_term, par_name) is not None
+    pattern = _get_coupling_regex(non_zero_couplings)
+    # Preserve parameter types to avoid a new JAX compilation for each set of couplings
+    zeroed_couplings = {
+        name: 0 * value
+        for name, value in func.parameters.items()
+        if re.match(pattern, name)
     }
-    if not zeroed_parameters:
-        _LOGGER.warning(f"All couplings were set to zero for search term {search_term}")
-    return zeroed_parameters
+    if not zeroed_couplings:
+        _LOGGER.warning(f"No couplings were set to zero for {non_zero_couplings}")
+    return func(input_data, zeroed_couplings)
 
 
 def interference_intensity(
