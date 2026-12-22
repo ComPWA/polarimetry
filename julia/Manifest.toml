@@ -335,10 +335,10 @@ version = "1.9.1"
 
 [[deps.Deno_jll]]
 deps = ["Artifacts", "LazyJLLWrappers", "Libdl"]
-git-tree-sha1 = "51e888ae17ff3c61916ceb4b78d5ab7d38a1ec0a"
+git-tree-sha1 = "3246f011ae72586ac20531b5c3040ca1b14632a1"
 registries = "General"
 uuid = "04572ae6-984a-583e-9378-9577a1c2574d"
-version = "2.9.9"
+version = "2.9.10"
 
 [[deps.Distributed]]
 deps = ["Random", "Serialization", "Sockets"]
