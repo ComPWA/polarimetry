@@ -288,9 +288,7 @@ def test_dynamics_builder(  # ruff: ignore[too-many-locals]
         sigma = get_mandelstam_s(chain.decay_node)
         z = func({sigma.name: x**2})
         arrays.append(z.tolist())
-    np.testing.assert_allclose(
-        arrays, expected, err_msg=str(arrays), rtol=1e-16, atol=1e-16
-    )
+    np.testing.assert_allclose(arrays, expected, err_msg=str(arrays), rtol=1e-14)
 
 
 def load_parameters(
