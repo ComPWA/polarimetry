@@ -100,19 +100,20 @@ def test_compute_sub_function_preserves_type(value):
     func = ParametrizedBackendFunction(
         function=lambda *args: args,  # ty:ignore[invalid-argument-type]
         argument_order=("x", K, L),
-        parameters={K: 1.0, L: value},
+        parameters={K: 1.0, L: 3.0},
     )
     _, non_zero, zero = compute_sub_function(
         func,
         input_data={"x": np.ones(1)},
         non_zero_couplings=["K"],
+        parameters={K: 2.0, L: value},
     )
     assert type(zero) is type(value)
     assert np.result_type(zero) == np.result_type(value)
     assert np.shape(zero) == np.shape(value)
     assert np.all(zero == 0)
-    assert non_zero == 1.0
-    assert func.parameters[L] is value
+    assert non_zero == 2.0
+    assert func.parameters == {K: 1.0, L: 3.0}
 
 
 @pytest.mark.slow

@@ -286,6 +286,7 @@ api_target_substitutions = {
     "SympyDataTransformer": "tensorwaves.data.transform.SympyDataTransformer",
     "ThreeBodyDecay": "ampform_dpd.decay.ThreeBodyDecay",
     "ThreeBodyDecayChain": "ampform_dpd.decay.ThreeBodyDecayChain",
+    "tw.ParameterType": ("obj", "tensorwaves.interface.ParameterType"),
     "typing.Literal[-1, 1]": "typing.Literal",
     "UnevaluatedExpression": "ampform.sympy.UnevaluatedExpression",
 }
