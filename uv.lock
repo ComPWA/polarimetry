@@ -60,8 +60,8 @@ wheels = [
 
 [[package]]
 name = "ampform-dpd"
-version = "0.4.3"
-source = { registry = "https://pypi.org/simple" }
+version = "0.4.5.dev3+g804bc611a"
+source = { git = "https://github.com/ComPWA/ampform-dpd?branch=main#804bc611a6f76b50e52a255f2c355c42ba71199b" }
 dependencies = [
     { name = "ampform" },
     { name = "attrs" },
@@ -73,10 +73,6 @@ dependencies = [
     { name = "sympy" },
     { name = "tensorwaves", extra = ["jax"] },
     { name = "typing-extensions", marker = "python_full_version < '3.13'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/17/a7/80f1f776922c148462619045cac24a31b0bc71b6cb261f83d44260be2383/ampform_dpd-0.4.3.tar.gz", hash = "sha256:6fb7d3643fd146d2340318563a9d66e0bb8bb3dd98415e1a622c3043cc06ab51", size = 449674, upload-time = "2026-09-10T09:48:40.106Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/32/18/7fbcf42c3d9bb1c3bd3eb6b3547feffaca1b9f4cbaf6dd20369c08aec495/ampform_dpd-0.4.3-py3-none-any.whl", hash = "sha256:71412823e7b327f3d292307b4c14c8caa685044b6d16b7fe535a68fb7493b6aa", size = 52781, upload-time = "2026-09-10T09:48:38.882Z" },
 ]
 
 [[package]]
@@ -3471,7 +3467,7 @@ types = [
 [package.metadata]
 requires-dist = [
     { name = "ampform", specifier = ">=0.15.11" },
-    { name = "ampform-dpd", specifier = "~=0.4.0" },
+    { name = "ampform-dpd", git = "https://github.com/ComPWA/ampform-dpd?branch=main" },
     { name = "attrs", specifier = ">=20.1.0" },
     { name = "cairosvg" },
     { name = "ipython" },

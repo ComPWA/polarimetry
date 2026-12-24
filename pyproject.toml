@@ -480,4 +480,5 @@ possibly-unresolved-reference = "warn"
 error-on-warning = true
 
 [tool.uv.sources]
+ampform-dpd = { git = "https://github.com/ComPWA/ampform-dpd", branch = "main" }
 tensorwaves = { git = "https://github.com/ComPWA/tensorwaves", branch = "main" }
