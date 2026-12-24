@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import sympy as sp
+import tensorwaves
 from ampform.sympy import PoolSum
 from ampform_dpd.spin import create_spin_range
 from sympy.physics.matrices import msigma
@@ -25,6 +26,9 @@ from polarimetry.lhcb.particle import (
 if TYPE_CHECKING:
     from ampform_dpd import AmplitudeModel, DalitzPlotDecompositionBuilder
     from ampform_dpd.decay import FinalStateID
+
+# XLA reads its settings only once, when JAX runs its first computation
+tensorwaves.initialize("jax")
 
 
 def formulate_polarimetry(
