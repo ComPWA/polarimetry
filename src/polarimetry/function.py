@@ -4,13 +4,15 @@ from __future__ import annotations
 
 import logging
 import re
-from re import Pattern
 from typing import TYPE_CHECKING
 
 import jax.numpy as jnp
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from jax._src.numpy.reductions import Axis
+    from tensorwaves import interface as tw
     from tensorwaves.interface import DataSample, ParametrizedFunction
 
 _LOGGER = logging.getLogger(__name__)
@@ -20,27 +22,23 @@ def compute_sub_function(
     func: ParametrizedFunction,
     input_data: DataSample,
     non_zero_couplings: list[str],
-):
-    old_parameters = dict(func.parameters)
+    parameters: Mapping[str, tw.ParameterType] | None = None,
+) -> jnp.ndarray:
+    """Evaluate a function with all couplings set to zero except the selected ones.
+
+    The selection is matched against the start of the LaTeX name of each resonance, so
+    that ``"K"`` selects all kaon resonances and ``"K(892)"`` only one. Any given
+    parameters override the defaults of the function for this evaluation only.
+    """
     pattern = _get_coupling_regex(non_zero_couplings)
-    set_parameter_to_zero(func, pattern)
-    array = func(input_data)
-    func.update_parameters(old_parameters)
-    return array
-
-
-def set_parameter_to_zero(
-    func: ParametrizedFunction, search_term: str | Pattern[str]
-) -> None:
-    new_parameters = dict(func.parameters)
-    no_parameters_selected = True
-    for par_name in func.parameters:
-        if re.match(search_term, par_name) is not None:
-            new_parameters[par_name] = 0
-            no_parameters_selected = False
-    if no_parameters_selected:
-        _LOGGER.warning(f"All couplings were set to zero for search term {search_term}")
-    func.update_parameters(new_parameters)
+    parameters = {**func.parameters, **(parameters or {})}
+    # Preserve parameter types to avoid a new JAX compilation for each set of couplings
+    zeroed_couplings = {
+        name: 0 * value for name, value in parameters.items() if re.match(pattern, name)
+    }
+    if not zeroed_couplings:
+        _LOGGER.warning(f"No couplings were set to zero for {non_zero_couplings}")
+    return func(input_data, parameters={**parameters, **zeroed_couplings})
 
 
 def interference_intensity(
@@ -53,9 +51,13 @@ def interference_intensity(
 
 
 def sub_intensity(
-    func: ParametrizedFunction, data, non_zero_couplings: list[str], axis: Axis = None
+    func: ParametrizedFunction,
+    data,
+    non_zero_couplings: list[str],
+    axis: Axis = None,
+    parameters: Mapping[str, tw.ParameterType] | None = None,
 ) -> jnp.ndarray:
-    intensity_array = compute_sub_function(func, data, non_zero_couplings)
+    intensity_array = compute_sub_function(func, data, non_zero_couplings, parameters)
     return integrate_intensity(intensity_array, axis=axis)
 
 
