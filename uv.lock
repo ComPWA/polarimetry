@@ -3479,7 +3479,7 @@ requires-dist = [
     { name = "pyyaml" },
     { name = "scour" },
     { name = "sympy", specifier = ">=1.10" },
-    { name = "tensorwaves", extras = ["jax"], git = "https://github.com/ComPWA/tensorwaves?branch=main" },
+    { name = "tensorwaves", extras = ["jax"], git = "https://github.com/ComPWA/tensorwaves?branch=separate-hessian-passes" },
 ]
 
 [package.metadata.requires-dev]
@@ -5103,8 +5103,8 @@ wheels = [
 
 [[package]]
 name = "tensorwaves"
-version = "0.5.1.dev24+gcdc7803ee"
-source = { git = "https://github.com/ComPWA/tensorwaves?branch=main#cdc7803ee6e9945f7f4edd2524f5a8fb5a3a1988" }
+version = "0.5.1.dev34+gfbf40b587"
+source = { git = "https://github.com/ComPWA/tensorwaves?branch=separate-hessian-passes#fbf40b58778d1bbc622c285f4b38ed8d6b787879" }
 dependencies = [
     { name = "attrs" },
     { name = "iminuit" },
